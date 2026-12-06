@@ -59,13 +59,9 @@
         const audioContainer = document.createElement('div');
         audioContainer.style.display = 'none';
         container.appendChild(audioContainer);
-        const ICE_SERVERS = [
-            { urls: 'stun:stun.relay.metered.ca:80' },
-            { urls: 'turn:global.relay.metered.ca:80', username: 'b408c53a2abd0ff5deede40e', credential: 'SEDQ1j7CF/5hRqrj' },
-            { urls: 'turn:global.relay.metered.ca:80?transport=tcp', username: 'b408c53a2abd0ff5deede40e', credential: 'SEDQ1j7CF/5hRqrj' },
-            { urls: 'turn:global.relay.metered.ca:443', username: 'b408c53a2abd0ff5deede40e', credential: 'SEDQ1j7CF/5hRqrj' },
-            { urls: 'turns:global.relay.metered.ca:443?transport=tcp', username: 'b408c53a2abd0ff5deede40e', credential: 'SEDQ1j7CF/5hRqrj' }
-        ];
+        // WebRTC servers. STUN is public; the TURN relay credentials are NOT stored in this file:
+        // the chat server sends them to you when you log in (see 'auth_ok').
+        let iceServers = [{ urls: 'stun:stun.relay.metered.ca:80' }];
 
         // ===== Login screen =====
         const loginScreen = document.createElement('div');
@@ -451,7 +447,7 @@
 
         // ---- Voice chat (WebRTC mesh) ----
         function createPeerConnection(peerUsername, serverId, channelId) {
-            const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+            const pc = new RTCPeerConnection({ iceServers: iceServers });
 
             if (voiceConnection && voiceConnection.localStream) {
                 voiceConnection.localStream.getTracks().forEach(track => pc.addTrack(track, voiceConnection.localStream));
@@ -1044,6 +1040,7 @@
             switch (msg.type) {
                 case 'auth_ok':
                     myUsername = msg.username;
+                    if (Array.isArray(msg.iceServers) && msg.iceServers.length) iceServers = msg.iceServers;
                     servers = {};
                     (msg.servers || []).forEach(s => { servers[s.id] = s; });
                     dms = {};
