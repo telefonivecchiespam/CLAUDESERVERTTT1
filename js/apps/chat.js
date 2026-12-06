@@ -753,10 +753,17 @@
             msgArea.scrollTop = msgArea.scrollHeight;
 
             const inputRow = document.createElement('div');
+<<<<<<< HEAD
             inputRow.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid #808080;padding:6px;gap:6px;flex-shrink:0;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;';
             const msgInput = document.createElement('input');
             msgInput.placeholder = 'Type a message...';
             msgInput.style.cssText = inputStyle() + 'width:100%;min-width:0;box-sizing:border-box;';
+=======
+            inputRow.style.cssText = 'display:flex;border-top:1px solid #808080;padding:6px;gap:6px;flex-shrink:0;box-sizing:border-box;width:100%;';
+            const msgInput = document.createElement('input');
+            msgInput.placeholder = 'Type a message...';
+            msgInput.style.cssText = inputStyle() + 'flex:1;min-width:0;width:0;';
+>>>>>>> 2ed5fc45c8cf4df497ae78e38a696e2bb2d2789a
             const sendBtn = document.createElement('button');
             sendBtn.textContent = 'Send';
             sendBtn.style.cssText = btnStyle() + 'flex-shrink:0;';
