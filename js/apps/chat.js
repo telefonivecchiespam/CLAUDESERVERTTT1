@@ -702,9 +702,15 @@
             d.textContent = s;
             return d.innerHTML;
         }
+        // "14:05" for messages from today, "16/11 14:05" for older ones, "16/11/2025 14:05" if from another year
         function formatTime(ts) {
-            const d = new Date(ts);
-            return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            const d = new Date(ts), now = new Date();
+            const p2 = (n) => String(n).padStart(2, '0');
+            let out = p2(d.getHours()) + ':' + p2(d.getMinutes());
+            if (d.toDateString() !== now.toDateString()) {
+                out = p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + (d.getFullYear() !== now.getFullYear() ? '/' + d.getFullYear() : '') + ' ' + out;
+            }
+            return out;
         }
 
         function currentMessages() {
